@@ -15,7 +15,7 @@ include_once ABSPATH . 'wp-includes/class-wp-customize-section.php';
  */
 add_action( 'customize_controls_enqueue_scripts', 'keon_toolset_customize_enqueue' );
 function keon_toolset_customize_enqueue() {
-    wp_enqueue_style( 'keon-toolset-customize-controls', KEON_TEMPLATE_URL . 'assets/upsell.css' );
+    wp_enqueue_style( 'keon-toolset-customize-controls', KEON_TEMPLATE_URL . 'assets/upsell.css', array(), KEON_TOOLSET_VERSION );
 }
 
 /**

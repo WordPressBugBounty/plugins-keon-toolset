@@ -93,6 +93,7 @@ class Keon_Toolset_Hooks {
                     <h2>
                         <?php
                         printf(
+                            /* translators: %1$s: theme name. */
                             esc_html__( 'Thank you for choosing %1$s! It is detected that an essential plugin, Advanced Import, is not activated. Importing demos for %1$s can begin after pressing the button below.', 'keon-toolset' ), '<strong>'. esc_html( wp_get_theme()->get('Name') ). '</strong>');
                         ?>
                     </h2>

@@ -126,34 +126,6 @@
     display: none;
     margin: auto;
 }
-.base-install-btn .button {
-    background-color: #5530af;
-    border: 0;
-    border-radius: 30px;
-    color: #fff;
-    font-size: 1.0625em;
-    margin: 0;
-    padding: .625em 2em;
-    box-shadow: none;
-    font-weight: 500;
-    line-height: 1.4em;
-}
-.base-install-btn .close-base-button {
-    color: #b1b1b1;
-    text-decoration: underline;
-    font-size: 13px;
-    margin-top: 10px;
-    display: inline-block;
-    cursor: pointer;
-}
-.base-install-btn .button:hover {
-    background: #C72E2E;
-    color: #ffffff;
-    box-shadow: none;
-}
-.base-install-btn .close-base-button:hover {
-    color: #C72E2E;
-}
 @keyframes base-show {
     0% {
         -webkit-transform: scale(.7);
@@ -175,3 +147,47 @@
         transform: scale(1);
     }
 }
+/* Theme recommendation popup: eyebrow, soft copy, button pair, Pro banner. */
+.base-install-content .keon-toolset-tag{display:inline-block;margin:0 0 12px;padding:3px 8px;border-radius:3px;background:#eeebfb;color:#5b3fd1;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.base-install-content .base-install-title{margin:0 0 16px}
+.base-install-content p{font-size:15px;font-weight:400;line-height:1.65;margin-bottom:0}
+.base-install-notice-inner .base-install-prompt{max-width:600px;padding:0 20px}
+.base-install-btn{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.base-install-btn .button{margin:0;padding:12px 24px;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.4;text-transform:uppercase;box-shadow:none;text-shadow:none;cursor:pointer}
+.base-install-btn .button.button-primary{background:#f66c5e;border:1px solid #f66c5e;color:#fff}
+.base-install-btn .button.button-primary:hover,
+.base-install-btn .button.button-primary:focus{background:#ce4334;border-color:#ce4334;color:#fff}
+.base-install-btn .button.close-base-button{background:#fff;border:1px solid #8578c6;color:#1d2327}
+.base-install-btn .button.close-base-button:hover,
+.base-install-btn .button.close-base-button:focus{background:#f3f1fc;border-color:#5b3fd1;color:#1d2327}
+.base-install-notice-inner{padding-bottom:0}
+.base-install-notice-inner .base-pro-banner{width:100%;margin-top:40px}
+.base-install-notice-inner .base-pro-banner a{display:block}
+.base-install-notice-inner .base-pro-banner img{display:block;width:100%;height:auto;border-radius:0}
+
+/* Same look as the import confirmation popup, 42rem wide so it covers it. */
+.base-install-notice-inner{max-width:42rem;width:calc(100% - 32px);padding:36px 0 0;box-sizing:border-box}
+.base-install-notice-inner .base-install-prompt{max-width:none;width:100%;padding:0 40px 32px;box-sizing:border-box}
+.base-install-content .base-install-title{margin:0 0 16px;color:#1d2327;font-size:24px;font-weight:600;line-height:1.35}
+.base-install-content p{text-align:left;font-size:14px;font-weight:400;line-height:1.65;color:#50575e;margin:0 0 30px}
+.base-install-content{margin-bottom:0}
+.base-install-notice-inner .base-pro-banner{margin-top:0}
+
+/* Banner sits flush at the bottom; tighter top; centered description. */
+.base-install-notice-inner{min-height:0;padding:30px 0 0}
+.base-install-notice-inner .base-install-prompt{padding:0 40px 30px}
+.base-install-content p{text-align:center}
+.base-install-notice-inner .base-pro-banner{margin:0;line-height:0}
+.base-install-notice-inner .base-pro-banner img{vertical-align:bottom}
+.base-install-notice-inner{padding-top:44px}
+.base-install-notice-inner .base-install-prompt{padding-bottom:44px}
+
+/* While this popup is open, the import confirmation behind it stays hidden. */
+.keon-base-open .swal2-container{visibility:hidden}
+.base-install-notice-inner .base-install-success{width:100%;margin:0;padding:0 40px 44px;box-sizing:border-box}
+.base-install-success .base-install-content p{margin-bottom:30px}
+
+/* "Activate" in progress: WordPress adds a spinning icon to .updating-message; keep it aligned. */
+.base-install-btn .button.updating-message{display:inline-flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.base-install-btn .button.updating-message:before{float:none;margin:0;width:16px;height:16px;font-size:16px;line-height:16px;color:#fff;vertical-align:baseline}
+.base-install-btn .button.updating-message:hover{background:#f66c5e;border-color:#f66c5e;color:#fff}

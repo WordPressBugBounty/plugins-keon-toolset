@@ -1,44 +1,85 @@
-=== Keon Toolset ===
-Contributors: keonthemes, kanchha-kaji-prajapati
-Tags: demo data, one click demo import, demo data importer
-Requires at least: 4.6
+=== Bosa Starter Sites ===
+Contributors: bosathemes
+Tags: starter sites, demo import, one click demo import, starter templates, elementor
+Requires at least: 6.9
 Tested up to: 7.1
-Requires PHP: 4.6
-Stable tag: 2.5.8
-License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+Requires PHP: 7.4
+Stable tag: 2.6.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Import dummy data for themes developed by Keon Themes.
+Import 200+ ready-made starter sites for Bosa themes in one click: pages, content, menus, widgets, and settings.
 
 == Description ==
-A demo importer plugin that makes importing starter sites effortless for building your website!
+
+Bosa Starter Sites (formerly Keon Toolset) lets you import a complete, ready-made website for your Bosa theme in one click, straight from your dashboard. Pick a starter site, import it, and replace the content with your own.
+
+= What it does =
+
+Bosa Starter Sites imports a **full site** at once: pages, posts, menus, widgets, and theme settings. You run the import from Appearance > Demo Import in your WordPress dashboard. It is meant for setting up a new site.
+
+= Features =
+
+* 200+ full starter sites, free and Pro, with a filter to browse each
+* One-click import of pages, posts, menus, widgets, and theme settings
+* Elementor layouts, where the starter site is built with Elementor
+* WooCommerce sample products for store starter sites
+
+= Need only part of a starter site? =
+
+Bosa Starter Sites imports a complete website. If you only want one page or one section, use [BEW](https://wordpress.org/plugins/bosa-elementor-for-woocommerce/), a free companion plugin on WordPress.org.
+
+BEW brings Bosa designs into the Elementor editor as individual pieces:
+
+* **Kits:** a full design set, inserted one page at a time
+* **Page templates:** a complete page, such as Home, About, or Shop
+* **Section templates:** a single block, such as a hero, pricing table, or testimonials
+
+That means you can add a new page to an existing site, or swap one section, without importing a whole demo. BEW includes 3,000+ templates (some are Pro), plus WooCommerce widgets and AI content generation. [Browse the BEW template library](https://bew.bosathemes.com/#templates).
+
+**Which one should I use?**
+
+* **Bosa Starter Sites:** you're starting a new site and want everything set up at once (Appearance > Demo Import).
+* **BEW:** you already have a site and want to add or redesign a single page or section inside Elementor.
+
+= Formerly Keon Toolset =
+
+This plugin was previously named Keon Toolset. Existing installs keep working and update as usual.
+
+= Images License =
+
+https://pxhere.com/en/license [CC0 License]
 
 == Installation ==
 
 = From your WordPress dashboard =
 
-1. Visit 'Plugins > Add New'
-2. Search for Keon Toolset
-3. Activate Keon Toolset plugin from your Plugins page.
-4. Go to the Appearance -> Demo Import
-
-= From WordPress.org =
-
-1. Download keon-toolset.
-2. Upload the 'keon-toolset' directory to your '/wp-content/plugins/' directory, using your favorite method (ftp, sftp, scp, etc.)
-3. Activate Keon Toolset from your Plugins page.
+1. Go to Plugins > Add New.
+2. Search for "Bosa Starter Sites".
+3. Install and activate the plugin.
+4. Go to Appearance > Demo Import.
 
 == Frequently Asked Questions ==
-1. Where I can see the Settings?
-Check all the available options inside Appearance > Demo Import
 
-== Images License ==
-https://pxhere.com/en/license [CCO License]
+= Where can I find the starter sites? =
 
-== Screenshots ==
-Keon Toolset
+Go to Appearance > Demo Import after activating the plugin.
+
+= Is this the same plugin as Keon Toolset? =
+
+Yes. It was renamed to Bosa Starter Sites. Nothing changes for existing users.
+
+= Is the plugin free? =
+
+Yes, the plugin is completely free. Pro starter sites are marked in the list and are included with Bosa Pro.
 
 == Changelog ==
+
+= 2.6.0 =
+* Renamed from Keon Toolset to Bosa Starter Sites. Existing sites keep working as before.
+* New dashboard with Getting Started, System Status, Help, and Change Log tabs.
+* The import popup now lists only the plugins that still need to be installed.
+* Added a Bosa theme recommendation for sites not using a Bosa theme.
 
 = 2.5.8 =
 * Theme compatibility updated. 

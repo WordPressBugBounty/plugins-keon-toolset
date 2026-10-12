@@ -25,7 +25,7 @@ class Kt_Base_Install_Hooks {
      */
     public function enqueue_styles() {
     
-        wp_enqueue_style( 'kt-base-install', plugin_dir_url( __FILE__ ) . 'assets/base-install.css',array( 'wp-admin' ), '1.0.0', 'all' );
+        wp_enqueue_style( 'kt-base-install', plugin_dir_url( __FILE__ ) . 'assets/base-install.css',array( 'wp-admin' ), KEON_TOOLSET_VERSION . '.' . filemtime( __DIR__ . '/assets/base-install.css' ), 'all' );
     }
 
     /**
@@ -34,7 +34,7 @@ class Kt_Base_Install_Hooks {
      */
     public function enqueue_scripts() {
 
-        wp_enqueue_script( 'kt-base-install', plugin_dir_url( __FILE__ ) . 'assets/base-install.js', array( 'jquery' ), '1.0.0', true );
+        wp_enqueue_script( 'kt-base-install', plugin_dir_url( __FILE__ ) . 'assets/base-install.js', array( 'jquery' ), KEON_TOOLSET_VERSION . '.' . filemtime( __DIR__ . '/assets/base-install.js' ), true );
 
         $base_theme = kt_get_base_theme();
 
@@ -60,6 +60,62 @@ class Kt_Base_Install_Hooks {
         if( kt_base_theme_installed() ){
             $action = __( 'Activate', 'keon-toolset' );
         }
+        $current_theme_name = wp_get_theme()->get( 'Name' );
+
+        // Bottom promo: the Bosa Pro banner for Bosa, the existing Pro box for other base themes.
+        if ( 'Bosa' === $base_theme['name'] ) {
+            $promo = '';
+            if ( ! keon_toolset_theme_check( 'bosa-pro' ) ) {
+                $promo = sprintf(
+                    '<div class="base-pro-banner"><a href="%1$s" target="_blank" rel="noopener noreferrer"><img src="%2$s" alt="%3$s" width="1544" height="90"></a></div>',
+                    esc_url( 'https://bosathemes.com/bosa-pro/#pricing' ),
+                    esc_url( KEON_TEMPLATE_URL . 'assets/img/bosa-pro-popup-banner.jpg' ),
+                    esc_attr__( 'Bosa Pro unlocks 200+ starter sites, full customization control, and priority support — all included.', 'keon-toolset' )
+                );
+            }
+        } else {
+            $promo = sprintf(
+                '<div class="base-go-pro-bosa-prompt">
+                    <div class="go-pro-description">
+                        <h2 class="bosa-notice-title">' . esc_html__( 'Upgrade to', 'keon-toolset' ) . '
+                            <a href="%1$s" target="_blank" class="bosa-title">%3$s</a>
+                        </h2>
+                        <p>%4$s</p>
+                    </div>
+                    <a href="%2$s" class="btn-primary" target="_blank">' . esc_html__( 'Buy Now', 'keon-toolset' ) . '</a>
+                </div>',
+                esc_url( $site_link ),
+                esc_url( $site_price_link ),
+                esc_html( $base_theme_title ),
+                esc_html( $base_theme_description )
+            );
+        }
+
+        // Description. For Bosa it also points at the banner below it (Pro banner shown on non-Pro themes only).
+        if ( 'Bosa' === $base_theme['name'] ) {
+            $description = esc_html( sprintf(
+                /* translators: %s: name of the theme that is currently active. */
+                __( 'Bosa & Bosa Pro are recommended for our starter sites, with every demo designed and tested using these themes. You can use %s, but some demos may look different.', 'keon-toolset' ),
+                $current_theme_name
+            ) );
+            if ( '' !== $promo ) {
+                $description .= ' ' . wp_kses(
+                    sprintf(
+                        /* translators: %s: name of the starter site being imported. */
+                        __( 'Unlock 200+ starter sites, including %s, with Bosa Pro. Click the banner below to purchase.', 'keon-toolset' ),
+                        '<span class="base-install-demo-title">' . esc_html__( 'our full library', 'keon-toolset' ) . '</span>'
+                    ),
+                    array( 'span' => array( 'class' => array() ) )
+                );
+            }
+        } else {
+            $description = esc_html( sprintf(
+                /* translators: 1: recommended theme name, 2: name of the theme that is currently active. */
+                __( '%1$s is the recommended theme for our starter sites, and every demo is designed and tested with it. You can continue with %2$s, but some demos may look different.', 'keon-toolset' ),
+                $base_theme['name'],
+                $current_theme_name
+            ) );
+        }
         wp_localize_script(
             'kt-base-install',
             'direct_install',
@@ -71,45 +127,51 @@ class Kt_Base_Install_Hooks {
                         <div class="base-install-notice-inner">
                             <div class="base-install-prompt" >
                                 <div class="base-install-content">
+                                    <span class="keon-toolset-tag">%5$s</span>
                                     <h2 class="base-install-title">%1$s</h2>
-                                    <p>'.esc_html__('We recommend to','keon-toolset').' %2$s %1$s '.esc_html__('theme as all our demo works perfectly with this theme. You can still try our demo on any bosa theme but it might not look as you see on our demo.','keon-toolset').'</p>
+                                    <p>%4$s</p>
                                 </div>
                                 <div class="base-install-btn">
-                                    <a class= "install-base-theme button button-primary">%2$s %1$s</a>
-                                    <br>
-                                    <a class="close-base-notice close-base-button">'.esc_html__( 'Skip', 'keon-toolset' ).'</a>
+                                    <a class="install-base-theme button button-primary">%2$s %1$s</a>
+                                    <a class="close-base-notice close-base-button button">%3$s</a>
                                 </div>
                             </div>
                             <div class="base-install-success">
                                 <div class="base-install-content">
-                                    <h3>'.esc_html__('Thank you for installing','keon-toolset').' %1$s'.esc_html__('.  Click on Next to proceed to demo importer.','keon-toolset').'</h3>
+                                    <h2 class="base-install-title">%7$s</h2>
+                                    <p class="base-install-countdown">%8$s</p>
                                 </div>
                                 <div class="base-install-btn">
-                                    <a class= "close-base-notice button button-primary">'.esc_html__('Next','keon-toolset').'</a>
+                                    <a class="close-base-notice close-base-button button">%9$s</a>
                                 </div>
                             </div>
-                            <div class="base-go-pro-bosa-prompt">
-                                <div class="go-pro-description">
-                                    <h2 class="bosa-notice-title">'.esc_html__('Upgrade to','keon-toolset').' 
-                                        <a href="%3$s" target="_blank" class="bosa-title">%5$s</a>
-                                    </h2>
-                                    <p>%6$s</p>
-                                </div>
-                                <a href="%4$s" class="btn-primary" target="_blank">'.esc_html__('Buy Now','keon-toolset').'</a>
-                            </div>
+                            %6$s
                         </div>
                     </div>',
-                    esc_html__( $base_theme['name'], 'keon-toolset' ),
-                    esc_html($action),
-                    esc_url($site_link),
-                    esc_url($site_price_link),                    
-                    esc_html__($base_theme_title, 'keon-toolset'),
-                    esc_html__($base_theme_description, 'keon-toolset'),
+                    esc_html( $base_theme['name'] ),
+                    esc_html( $action ),
+                    esc_html__( 'Continue anyway', 'keon-toolset' ),
+                    $description, // Escaped above.
+                    esc_html__( 'Theme', 'keon-toolset' ),
+                    $promo, // Escaped above.
+                    esc_html( sprintf(
+                        /* translators: %s: recommended theme name. */
+                        __( 'Thank you for installing %s Theme', 'keon-toolset' ),
+                        $base_theme['name']
+                    ) ),
+                    wp_kses(
+                        sprintf(
+                            /* translators: %s: number of seconds. */
+                            __( 'You will be taken to the import step in %s seconds.', 'keon-toolset' ),
+                            '<span class="base-install-seconds">5</span>'
+                        ),
+                        array( 'span' => array( 'class' => array() ) )
+                    ),
+                    esc_html__( 'Go to import now', 'keon-toolset' )
                 ),
             )
         );
     }
-
     /**
      *  Install base theme.
      */

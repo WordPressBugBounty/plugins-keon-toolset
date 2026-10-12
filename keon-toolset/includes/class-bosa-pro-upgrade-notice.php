@@ -25,7 +25,28 @@ if (!class_exists('Keon_Toolset_Admin_Notice')) {
             );
         }
 
-        public function check_pro_install() { 
+        /**
+         * When the free Bosa theme was activated. Bosa 1.7.0+ records it; for older
+         * theme versions fall back to the first time this notice was evaluated.
+         */
+        private function bosa_activated_time() {
+            $time = (int) get_option( 'bosa_theme_activated_time' );
+            if ( ! $time ) {
+                $time = (int) get_option( 'keon_toolset_bosa_first_seen' );
+                if ( ! $time ) {
+                    $time = $this->current_date;
+                    add_option( 'keon_toolset_bosa_first_seen', $time );
+                }
+            }
+            return $time;
+        }
+
+        public function check_pro_install() {
+
+            // Give new users 3 days with the free theme before showing the upgrade offer.
+            if ( $this->current_date < $this->bosa_activated_time() + 3 * DAY_IN_SECONDS ) {
+                return;
+            }
 
             if ( $this->current_date >= (int)get_option('remind_me_later_bosa_pro_time') ) {
                 if ( !get_option('upgrade_bosa_pro_notice_dismiss_' . KEON_TOOLSET_VERSION) ) {
@@ -35,7 +56,7 @@ if (!class_exists('Keon_Toolset_Admin_Notice')) {
         }
 
         public function remind_me_later_bosa_pro() {
-            $nonce = $_POST['nonce'];
+            $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
             if ( !wp_verify_nonce( $nonce, 'kt_bosa_pro_upgrade_nonce')  || !current_user_can( 'manage_options' ) ) {
               exit; // Get out of here, the nonce is rotten!
@@ -45,7 +66,7 @@ if (!class_exists('Keon_Toolset_Admin_Notice')) {
         }
 
         public function upgrade_dismiss() {
-            $nonce = $_POST['nonce'];
+            $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
             if ( !wp_verify_nonce( $nonce, 'kt_bosa_pro_upgrade_dismiss_nonce')  || !current_user_can( 'manage_options' ) ) {
               exit; // Get out of here, the nonce is rotten!
@@ -62,15 +83,17 @@ if (!class_exists('Keon_Toolset_Admin_Notice')) {
                     <img id="" src="<?php echo esc_url( $pro_img_url ); ?>" />
                 </div>
                 <div class="getting-content">
-                    <h2 class="bosa-notice-title"> <a href="<?php echo esc_url( 'https://bosathemes.com/bosa-pro/#pricing' ); ?>" target="_blank" class="bosa-title"><?php esc_html_e('Bosa Pro', 'keon-toolset'); ?></a><?php esc_html_e(' — One Theme. Endless Website Possibilities.', 'keon-toolset');?> </h2>
+                    <h2 class="bosa-notice-title"><?php esc_html_e( 'Looking for more demos and advanced features?', 'keon-toolset' ); ?></h2>
                     <p>
-                        <strong><?php esc_html_e( '&#128293;Starting at just $39 ', 'keon-toolset' ); ?></strong>
-                        <?php esc_html_e( '— limited-time offer.', 'keon-toolset' ); ?>
+                        <?php esc_html_e( 'You are using the free version of Bosa. Upgrade to', 'keon-toolset' ); ?>
+                        <a href="<?php echo esc_url( 'https://bosathemes.com/bosa-pro/#pricing' ); ?>" target="_blank" class="bosa-title"><?php esc_html_e( 'Bosa Pro', 'keon-toolset' ); ?></a>
+                        <?php esc_html_e( 'to unlock 200+ starter sites, full customization control, and priority support — all included.', 'keon-toolset' ); ?>
                     </p>
                     <div class="bosa-demo-info-list">
                         <p>
-                            <?php esc_html_e( 'Upgrade to Bosa Pro for 200+ Elementor pre-built websites, Header, Footer & Mega Menu Builder, one-click imports, and powerful customization tools.', 'keon-toolset' ); ?>
-                        </p> 
+                            <strong><?php esc_html_e( '&#128293;Starting at just $39 ', 'keon-toolset' ); ?></strong>
+                            <?php esc_html_e( '— limited-time offer.', 'keon-toolset' ); ?>
+                        </p>
                     </div>
                     <div class="button-wrapper">
                         <a href="<?php echo esc_url( 'https://bosathemes.com/bosa-pro/#pricing' ); ?>" class="btn-primary" target="_blank"><?php esc_html_e('Buy Now', 'keon-toolset');?></a>

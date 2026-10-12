@@ -1,0 +1,701 @@
+# Copyright (C) 2026 Bosa Themes
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bosa Starter Sites 2.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/keon-toolset\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-12 07:44:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: keon-toolset makepot\n"
+"X-Domain: keon-toolset\n"
+
+#. Plugin Name of the plugin
+#: keon-toolset.php
+msgid "Bosa Starter Sites"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: keon-toolset.php
+msgid "https://bosathemes.com/bosa-demos/"
+msgstr ""
+
+#. Description of the plugin
+#: keon-toolset.php
+msgid "Import 200+ ready-made starter sites for Bosa themes in one click."
+msgstr ""
+
+#. Author of the plugin
+#: keon-toolset.php
+msgid "Bosa Themes"
+msgstr ""
+
+#. Author URI of the plugin
+#: keon-toolset.php
+msgid "https://bosathemes.com/"
+msgstr ""
+
+#. translators: 1: recommended theme name, 2: name of the theme that is currently active.
+#: demo/base-install/base-install.php:114
+msgid "%1$s is the recommended theme for our starter sites, and every demo is designed and tested with it. You can continue with %2$s, but some demos may look different."
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:94
+msgid "&#128293;Starting at just $39 "
+msgstr ""
+
+#: includes/class-dashboard.php:415
+msgid "7.4 or higher"
+msgstr ""
+
+#: demo/base-install/base-install.php:61
+msgid "Activate"
+msgstr ""
+
+#: includes/class-bew-recommendation.php:57
+msgid "Activate BEW"
+msgstr ""
+
+#: includes/class-theme-recommendation.php:85
+msgid "Activate Bosa"
+msgstr ""
+
+#: includes/class-dashboard.php:435 includes/class-dashboard.php:445 includes/class-dashboard.php:446
+msgid "Active"
+msgstr ""
+
+#: includes/class-dashboard.php:443
+msgid "Active theme"
+msgstr ""
+
+#: includes/class-dashboard.php:510
+msgid "Add variation swatches, Ajax add to cart, Ajax search, sale countdowns & more — powerful shop features that boost conversions."
+msgstr ""
+
+#: includes/upsell.php:156
+msgid "All Bosa Free and Pro Features"
+msgstr ""
+
+#: includes/theme-check-functions.php:42 includes/theme-check-functions.php:72
+msgid "All Categories"
+msgstr ""
+
+#: includes/upsell.php:171
+msgid "All Current and Future Free Demos"
+msgstr ""
+
+#: includes/upsell.php:172
+msgid "All Current and Future Pro Demos"
+msgstr ""
+
+#: includes/upsell.php:160
+msgid "All Gutener Free and Pro Features"
+msgstr ""
+
+#: includes/class-dashboard.php:137
+msgid "All required plugins are already installed."
+msgstr ""
+
+#: includes/class-dashboard.php:518
+msgid "All-in-one bundle"
+msgstr ""
+
+#: includes/upsell.php:174
+msgid "And many more..."
+msgstr ""
+
+#: admin/views/tab-help.php:8
+msgid "Ask a question on the WordPress.org support forum."
+msgstr ""
+
+#: admin/views/tab-system-status.php:35
+msgid "Ask your hosting provider to increase this value."
+msgstr ""
+
+#: includes/class-dashboard.php:422 includes/class-dashboard.php:423
+msgid "Available"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:31
+msgid "Back up your site first if it already has content."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:27
+msgid "Before you import"
+msgstr ""
+
+#. translators: %s: name of the theme that is currently active.
+#: demo/base-install/base-install.php:98
+msgid "Bosa & Bosa Pro are recommended for our starter sites, with every demo designed and tested using these themes. You can use %s, but some demos may look different."
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:89 includes/upsell.php:155
+msgid "Bosa Pro"
+msgstr ""
+
+#: demo/base-install/base-install.php:73 includes/class-dashboard.php:110
+msgid "Bosa Pro unlocks 200+ starter sites, full customization control, and priority support — all included."
+msgstr ""
+
+#: includes/class-dashboard.php:350
+msgid "Bosa Starter Sites"
+msgstr ""
+
+#: includes/class-bew-recommendation.php:89
+msgid "Bosa Starter Sites imports full sites. BEW adds 3,000+ Elementor kits, page, and section templates (free and Pro) inside the Elementor editor, plus WooCommerce widgets and AI content generation. Free on WordPress.org."
+msgstr ""
+
+#: includes/class-bew-recommendation.php:122
+msgid "Bosa Starter Sites imports full sites. BEW v2 adds 3,000+ Elementor kits, page, and section templates inside the editor, plus WooCommerce widgets. Free on WordPress.org."
+msgstr ""
+
+#: includes/class-dashboard.php:353
+msgid "Bosa Starter Sites sections"
+msgstr ""
+
+#: includes/class-theme-recommendation.php:102
+msgid "Bosa is a free, fast Elementor and WooCommerce theme made for these starter sites, so every demo looks and works as designed."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:50
+msgid "Browse Starter Sites"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:14
+msgid "Browse the free and Pro starter sites and pick the one that fits your project."
+msgstr ""
+
+#: includes/class-bew-recommendation.php:88
+msgid "Build faster with BEW"
+msgstr ""
+
+#: includes/admin-notices.php:33
+msgid "Buy Gutener Pro"
+msgstr ""
+
+#: demo/base-install/base-install.php:85 includes/class-bosa-pro-upgrade-notice.php:99
+msgid "Buy Now"
+msgstr ""
+
+#: includes/class-dashboard.php:37
+msgid "Change Log"
+msgstr ""
+
+#: admin/views/tab-system-status.php:22
+msgid "Check"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:13
+msgid "Choose a starter site"
+msgstr ""
+
+#: demo/functions.php:101
+msgid "Clicking the button below will install and activate the Advanced Import plugin."
+msgstr ""
+
+#: keon-toolset.php:342
+msgid "Close this notice."
+msgstr ""
+
+#: admin/views/tab-help.php:8
+msgid "Community"
+msgstr ""
+
+#: demo/base-install/base-install.php:153
+msgid "Continue anyway"
+msgstr ""
+
+#: includes/class-dashboard.php:146
+msgid "Copied!"
+msgstr ""
+
+#: admin/views/tab-system-status.php:65
+msgid "Copy system info"
+msgstr ""
+
+#. translators: 1: Kirki version, 2: Error message.
+#: keon-toolset.php:162
+msgid "Could not install Kirki %1$s: %2$s"
+msgstr ""
+
+#: admin/views/tab-changelog.php:49 admin/views/tab-system-status.php:23
+msgid "Current"
+msgstr ""
+
+#: demo/functions.php:49
+msgid "Demo Import"
+msgstr ""
+
+#: demo/functions.php:49
+msgid "Demo Import "
+msgstr ""
+
+#: includes/admin-notices.php:35 includes/class-bosa-pro-upgrade-notice.php:105 keon-toolset.php:299 keon-toolset.php:341
+msgid "Dismiss"
+msgstr ""
+
+#: admin/views/tab-help.php:7
+msgid "Documentation"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:30
+msgid "Don't import a second starter site on top of the first."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:22
+msgid "Edit the imported pages with Elementor or the block editor and add your own content."
+msgstr ""
+
+#: admin/views/tab-help.php:10
+msgid "Enjoying Bosa Starter Sites? A quick review helps us a lot."
+msgstr ""
+
+#: includes/class-dashboard.php:520
+msgid "Everything to launch your online store — or any website: Bosa Pro with 200+ pre-built websites, BEW with 3,000+ templates & AI content generation, and Bosa Shop Extension with conversion-boosting WooCommerce features."
+msgstr ""
+
+#: admin/views/tab-help.php:10
+msgid "Feedback"
+msgstr ""
+
+#: includes/class-dashboard.php:140
+msgid "For the best result, import on a fresh site. Your existing posts, pages and media will not be deleted or changed, and the import may take a few minutes."
+msgstr ""
+
+#: demo/functions.php:103
+msgid "Get started with the Theme"
+msgstr ""
+
+#: admin/views/tab-help.php:8
+msgid "Get support"
+msgstr ""
+
+#: includes/class-theme-recommendation.php:101
+msgid "Get the most from Bosa Starter Sites with the Bosa theme."
+msgstr ""
+
+#: includes/class-dashboard.php:34
+msgid "Getting Started"
+msgstr ""
+
+#: includes/admin-notices.php:30
+msgid "Go PRO for More Features"
+msgstr ""
+
+#: demo/base-install/base-install.php:170
+msgid "Go to import now"
+msgstr ""
+
+#: admin/views/tab-help.php:7
+msgid "Guides"
+msgstr ""
+
+#: includes/admin-notices.php:31 includes/upsell.php:159
+msgid "Gutener Pro"
+msgstr ""
+
+#: includes/class-dashboard.php:36
+msgid "Help"
+msgstr ""
+
+#. translators: %s: link to the System Status tab.
+#: admin/views/tab-getting-started.php:36
+msgid "If an import fails, check the %s tab."
+msgstr ""
+
+#. translators: %s: starter site name.
+#: includes/class-dashboard.php:139
+msgid "Import %s starter site?"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:9
+msgid "Import a complete, ready-made website for your Bosa theme in one click, then replace the content with your own."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:45
+msgid "Import guide"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:29
+msgid "Import on a fresh WordPress install for the cleanest result."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:21
+msgid "Import, then customize"
+msgstr ""
+
+#: includes/class-dashboard.php:444
+msgid "Importer plugin (Advanced Import)"
+msgstr ""
+
+#: includes/class-dashboard.php:481
+msgid "Insert individual kits, page, and section templates inside Elementor: 3,000+ templates, WooCommerce widgets, and AI content generation."
+msgstr ""
+
+#: includes/class-bew-recommendation.php:50
+msgid "Install BEW"
+msgstr ""
+
+#: includes/class-theme-recommendation.php:88
+msgid "Install Bosa"
+msgstr ""
+
+#: keon-toolset.php:291 keon-toolset.php:339
+msgid "Install Kirki 5.1.1"
+msgstr ""
+
+#: demo/functions.php:104
+msgid "Install Now"
+msgstr ""
+
+#: demo/base-install/base-install.php:59
+msgid "Install and Activate"
+msgstr ""
+
+#: keon-toolset.php:289 keon-toolset.php:338
+msgid "Install and activate Kirki version 5.1.1:"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:17
+msgid "Install the required plugins"
+msgstr ""
+
+#: includes/class-dashboard.php:436
+msgid "Installed but inactive"
+msgstr ""
+
+#. translators: 1: Kirki version, 2: Error message.
+#: keon-toolset.php:199
+msgid "Kirki %1$s was installed but could not be activated automatically: %2$s Please activate it on the Plugins screen."
+msgstr ""
+
+#. translators: %s: Kirki version number.
+#: keon-toolset.php:216
+msgid "Kirki %s has been installed and activated successfully."
+msgstr ""
+
+#. translators: %s: Kirki version number.
+#: keon-toolset.php:180
+msgid "Kirki %s installation failed. Please try again or install the plugin manually under Plugins → Add New."
+msgstr ""
+
+#: includes/class-dashboard.php:416
+msgid "Latest"
+msgstr ""
+
+#: includes/class-dashboard.php:490
+msgid "Launch and grow your online store — or any website — faster with Elementor widgets, 3,000+ templates & AI-powered content generation, right inside the editor."
+msgstr ""
+
+#: includes/class-dashboard.php:492 includes/class-dashboard.php:502 includes/class-dashboard.php:512 includes/class-dashboard.php:523 includes/class-theme-recommendation.php:105
+msgid "Learn More"
+msgstr ""
+
+#: admin/views/tab-help.php:10
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:86
+msgid "Looking for more demos and advanced features?"
+msgstr ""
+
+#: includes/class-dashboard.php:418
+msgid "Max execution time"
+msgstr ""
+
+#: includes/class-dashboard.php:420
+msgid "Max input vars"
+msgstr ""
+
+#: includes/class-dashboard.php:419
+msgid "Max upload size"
+msgstr ""
+
+#: includes/class-theme-recommendation.php:100
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-dashboard.php:417
+msgid "Memory limit"
+msgstr ""
+
+#: includes/class-dashboard.php:422 includes/class-dashboard.php:423
+msgid "Missing"
+msgstr ""
+
+#: includes/class-dashboard.php:446
+msgid "Needed only for store starter sites."
+msgstr ""
+
+#: includes/class-dashboard.php:147
+msgid "New"
+msgstr ""
+
+#: includes/class-dashboard.php:443
+msgid "Not a Bosa theme. Starter sites are designed for Bosa themes."
+msgstr ""
+
+#: includes/class-dashboard.php:445 includes/class-dashboard.php:446
+msgid "Not active"
+msgstr ""
+
+#: includes/class-dashboard.php:437
+msgid "Not installed"
+msgstr ""
+
+#: admin/views/tab-system-status.php:11
+msgid "OK"
+msgstr ""
+
+#: includes/class-dashboard.php:421
+msgid "Off"
+msgstr ""
+
+#: includes/class-dashboard.php:421
+msgid "On"
+msgstr ""
+
+#: includes/class-dashboard.php:38
+msgid "Our Products"
+msgstr ""
+
+#: includes/class-dashboard.php:415
+msgid "PHP version"
+msgstr ""
+
+#: admin/views/tab-system-status.php:63
+msgid "Paste this into your support request so we can help faster."
+msgstr ""
+
+#: includes/class-dashboard.php:305
+msgid "Pick a starter site below and import it in one click. We install the required plugins and demo content for you. For the best result, import on a fresh site and avoid importing a second starter site on top of the first."
+msgstr ""
+
+#: keon-toolset.php:294 keon-toolset.php:340
+msgid "Please ask a site administrator to install Kirki version 5.1.1."
+msgstr ""
+
+#: includes/class-dashboard.php:479 includes/class-dashboard.php:488 includes/class-dashboard.php:508
+msgid "Plugin"
+msgstr ""
+
+#: admin/views/tab-help.php:9
+msgid "Premium"
+msgstr ""
+
+#: includes/class-dashboard.php:500
+msgid "Premium Elementor & WooCommerce theme with 200+ pre-built websites — launch any site or online store faster, no coding required."
+msgstr ""
+
+#: admin/views/tab-help.php:9
+msgid "Premium users of any Bosa product, including Bosa Pro, BEW Pro, and Bosa Shop Extension Pro, can submit a support ticket directly to our core support team."
+msgstr ""
+
+#: demo/functions.php:77
+msgid "Processing..."
+msgstr ""
+
+#: admin/views/tab-help.php:10
+msgid "Rate the plugin"
+msgstr ""
+
+#: admin/views/tab-help.php:7
+msgid "Read the docs"
+msgstr ""
+
+#: admin/views/tab-system-status.php:24
+msgid "Recommended"
+msgstr ""
+
+#: includes/class-pro-demo-access.php:87
+msgid "Released after your license expired."
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:101
+msgid "Remind Me Later"
+msgstr ""
+
+#: includes/class-pro-demo-access.php:88 includes/class-pro-demo-access.php:89
+msgid "Renew to Import"
+msgstr ""
+
+#: includes/class-dashboard.php:521
+msgid "Save up to 55% vs buying separately."
+msgstr ""
+
+#: includes/theme-check-functions.php:39
+msgid "Search products..."
+msgstr ""
+
+#: includes/theme-check-functions.php:69
+msgid "Search..."
+msgstr ""
+
+#: admin/views/tab-getting-started.php:47
+msgid "See all demos"
+msgstr ""
+
+#: admin/views/tab-system-status.php:17
+msgid "Server"
+msgstr ""
+
+#: demo/functions.php:136
+msgid "Sorry, you are not allowed to install plugins on this site."
+msgstr ""
+
+#: demo/base-install/base-install.php:182
+msgid "Sorry, you are not allowed to install themes on this site."
+msgstr ""
+
+#: includes/class-dashboard.php:33
+msgid "Starter Sites"
+msgstr ""
+
+#: admin/views/tab-help.php:7
+msgid "Step-by-step guides for Bosa themes and starter sites."
+msgstr ""
+
+#: admin/views/tab-help.php:9
+msgid "Submit a Ticket"
+msgstr ""
+
+#: admin/views/tab-help.php:8
+msgid "Support forum"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:37 includes/class-dashboard.php:35
+msgid "System Status"
+msgstr ""
+
+#: admin/views/tab-system-status.php:62
+msgid "System info"
+msgstr ""
+
+#: admin/views/tab-help.php:9
+msgid "Technical Support"
+msgstr ""
+
+#. translators: %1$s: theme name.
+#: demo/functions.php:97
+msgid "Thank you for choosing %1$s! It is detected that an essential plugin, Advanced Import, is not activated. Importing demos for %1$s can begin after pressing the button below."
+msgstr ""
+
+#. translators: %s: recommended theme name.
+#: demo/base-install/base-install.php:159
+msgid "Thank you for installing %s Theme"
+msgstr ""
+
+#: admin/views/tab-changelog.php:37
+msgid "The change log is not available."
+msgstr ""
+
+#: includes/class-dashboard.php:136
+msgid "The demo will install the following required plugin/s:"
+msgstr ""
+
+#: admin/views/tab-getting-started.php:18
+msgid "The plugins a starter site needs are offered automatically during the import."
+msgstr ""
+
+#: demo/base-install/base-install.php:155 includes/class-dashboard.php:498
+msgid "Theme"
+msgstr ""
+
+#: keon-toolset.php:285 keon-toolset.php:336
+msgid "Theme Compatibility Notice:"
+msgstr ""
+
+#: includes/admin-notices.php:32 includes/class-bosa-pro-upgrade-notice.php:100
+msgid "Theme Details"
+msgstr ""
+
+#: admin/views/tab-system-status.php:44
+msgid "Theme and plugins"
+msgstr ""
+
+#: admin/views/tab-system-status.php:15
+msgid "These checks show whether your server is ready to import a starter site. Nothing here changes your settings."
+msgstr ""
+
+#: includes/class-pro-demo-access.php:134
+msgid "This is a Bosa Pro starter site. Upgrade to Bosa Pro to import it."
+msgstr ""
+
+#: includes/class-pro-demo-access.php:133
+msgid "This starter site was released after your Bosa Pro license expired. Renew your license to import it."
+msgstr ""
+
+#: demo/functions.php:204
+msgid "Unable to connect to the filesystem. Please confirm your credentials."
+msgstr ""
+
+#: includes/class-dashboard.php:417 includes/class-dashboard.php:418
+msgid "Unlimited"
+msgstr ""
+
+#. translators: %s: name of the starter site being imported.
+#: demo/base-install/base-install.php:105
+msgid "Unlock 200+ starter sites, including %s, with Bosa Pro. Click the banner below to purchase."
+msgstr ""
+
+#: demo/base-install/base-install.php:80
+msgid "Upgrade to"
+msgstr ""
+
+#: includes/upsell.php:176
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/views/tab-system-status.php:12
+msgid "Warning"
+msgstr ""
+
+#: keon-toolset.php:287 keon-toolset.php:337
+msgid "We strongly recommend using Kirki 5.1.1 as it is stable and fully compatible with our theme. Please temporarily avoid updating beyond 5.1.1 (including latest version 5.2.3) for now due to known issues, and we will update compatibility once resolved."
+msgstr ""
+
+#: includes/class-dashboard.php:303
+msgid "Welcome to Bosa Starter Sites"
+msgstr ""
+
+#: includes/class-dashboard.php:416
+msgid "WordPress version"
+msgstr ""
+
+#: keon-toolset.php:108 keon-toolset.php:132 keon-toolset.php:260
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:88
+msgid "You are using the free version of Bosa. Upgrade to"
+msgstr ""
+
+#: admin/views/tab-products.php:9
+msgid "You have all Bosa products. Thank you for your support!"
+msgstr ""
+
+#. translators: %s: number of seconds.
+#: demo/base-install/base-install.php:165
+msgid "You will be taken to the import step in %s seconds."
+msgstr ""
+
+#: includes/admin-notices.php:31
+msgid "for more stunning elements, demos and customization options."
+msgstr ""
+
+#: demo/base-install/base-install.php:106
+msgid "our full library"
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:90
+msgid "to unlock 200+ starter sites, full customization control, and priority support — all included."
+msgstr ""
+
+#: includes/class-bosa-pro-upgrade-notice.php:95
+msgid "— limited-time offer."
+msgstr ""
+

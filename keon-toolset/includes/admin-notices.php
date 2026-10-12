@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 add_action( 'admin_enqueue_scripts', 'keon_toolset_bosa_store' );
 function keon_toolset_bosa_store() {
-    wp_enqueue_style( 'keon-toolset-bosa-store', KEON_TEMPLATE_URL . 'assets/bosa-store.css', false );
+    wp_enqueue_style( 'keon-toolset-bosa-store', KEON_TEMPLATE_URL . 'assets/bosa-store.css', false, KEON_TOOLSET_VERSION );
 }
 
 /**
@@ -45,7 +45,7 @@ function gutener_upsell_admin_notice(){
  */
 add_action( 'admin_init', 'keon_toolset_notice_dismissed' );
 function keon_toolset_notice_dismissed() {
-    if ( isset( $_GET['store-notice-dismissed'] ) && wp_verify_nonce($_GET['store_notice_nonce'], 'store_notice_state') ){
+    if ( isset( $_GET['store-notice-dismissed'] ) && isset( $_GET['store_notice_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['store_notice_nonce'] ) ), 'store_notice_state' ) ){
         add_user_meta( get_current_user_id(), 'store_notice_dismissed', true, true );
     }
 }
@@ -56,7 +56,7 @@ function keon_toolset_notice_dismissed() {
  */
 add_action( 'admin_init', 'keon_toolset_gutener_notice_dismissed' );
 function keon_toolset_gutener_notice_dismissed() {
-    if ( isset( $_GET['gutener-upsell-notice-dismissed'] ) && wp_verify_nonce($_GET['gutener_upsell_nonce'], 'gutener_upsell_state') ){
+    if ( isset( $_GET['gutener-upsell-notice-dismissed'] ) && isset( $_GET['gutener_upsell_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['gutener_upsell_nonce'] ) ), 'gutener_upsell_state' ) ){
         add_user_meta( get_current_user_id(), 'dismiss_gutener_upsell_notice', true, true );
     }
 }
