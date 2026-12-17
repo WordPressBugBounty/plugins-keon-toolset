@@ -5,7 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 Plugin Name: Bosa Starter Sites
 Plugin URI:  https://bosathemes.com/bosa-demos/
 Description: Import 200+ ready-made starter sites for Bosa themes in one click.
-Version:     2.6.0
+Version:     2.6.1
 Author:      Bosa Themes
 Author URI:  https://bosathemes.com/
 Requires at least: 6.9
@@ -18,7 +18,7 @@ Text Domain: keon-toolset
 define( 'KEON_TOOLSET_URL', plugin_dir_url( __FILE__ ).'demo/' );
 define( 'KEON_TEMPLATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'KEON_TOOLSET_PATH', plugin_dir_path( __FILE__ ) );
-define( 'KEON_TOOLSET_VERSION', '2.6.0');
+define( 'KEON_TOOLSET_VERSION', '2.6.1');
 // Pro demos released after this date follow the Bosa Pro access rule (see includes/class-pro-demo-access.php).
 define( 'BOSA_STARTER_SITES_LEGACY_CUTOFF', '2026-10-01' );
 // define( 'KEON_TOOLSET_KIRKI_VERSION', '5.1.1' );

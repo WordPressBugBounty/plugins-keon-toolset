@@ -2,9 +2,9 @@
 Contributors: bosathemes
 Tags: starter sites, demo import, one click demo import, starter templates, elementor
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,7 +48,11 @@ This plugin was previously named Keon Toolset. Existing installs keep working an
 
 = Images License =
 
-https://pxhere.com/en/license [CC0 License]
+Banner images included in this plugin use images from pxhere.com, licensed under CC0: https://pxhere.com/en/license
+
+= Demo Content =
+
+Images and other content in the starter sites are for preview only and are not licensed for use on your website. Replace them with your own before publishing.
 
 == Installation ==
 
@@ -74,6 +78,10 @@ Yes. It was renamed to Bosa Starter Sites. Nothing changes for existing users.
 Yes, the plugin is completely free. Pro starter sites are marked in the list and are included with Bosa Pro.
 
 == Changelog ==
+
+= 2.6.1 =
+* Clarified the images license: the CC0 license applies to banner images included in the plugin.
+* Added a note that starter site demo content is for preview only and should be replaced before publishing.
 
 = 2.6.0 =
 * Renamed from Keon Toolset to Bosa Starter Sites. Existing sites keep working as before.
