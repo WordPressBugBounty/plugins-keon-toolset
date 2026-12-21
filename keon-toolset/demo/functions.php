@@ -232,6 +232,19 @@ class Keon_Toolset_Hooks {
      * @since    1.0.0
      */
     public function keon_toolset_demo_import_lists( $demos ){
+        // Demo files are listed with GitLab raw URLs; point them at the Pages copy.
+        return Keon_Toolset_Demos_CDN::rewrite_list( $this->get_demo_import_lists( $demos ) );
+    }
+
+    /**
+     * Demo lists as stored in the demos repo (GitLab raw URLs).
+     *
+     * A list is cached only when it was fetched and is not empty, so a failed
+     * fetch is retried on the next page load instead of being kept for a day.
+     *
+     * @since    2.6.2
+     */
+    private function get_demo_import_lists( $demos ){
         if( get_transient( 'keon_toolset_demo_lists' ) ){
             return array_merge( get_transient( 'keon_toolset_demo_lists' ), $demos );
         }
@@ -239,34 +252,20 @@ class Keon_Toolset_Hooks {
         $demo_lists = array();
         if( keon_toolset_theme_check( 'gutener' ) ){
             // Get the demos list
-            while( empty( get_transient( 'keon_toolset_demo_lists' ) ) ){
-                $request_demo_list_body = wp_remote_retrieve_body( wp_remote_get( 'https://gitlab.com/api/v4/projects/53725287/repository/files/gutener%2Fdemolist%2Ejson?ref=main' ) );
-                if( is_wp_error( $request_demo_list_body ) ) {
-                    return $demos; // Bail early
-                }
-                $demo_list_std     = json_decode( $request_demo_list_body, true );
-                $demo_list_array   = (array) $demo_list_std;
-                $demo_list_content = $demo_list_array['content'];
-                $demo_lists_json   = base64_decode( $demo_list_content );
-                $demo_lists        = json_decode( $demo_lists_json, true );
-                set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
+            $demo_lists = Keon_Toolset_Demos_CDN::fetch_json( 'gutener/demolist.json' );
+            if( empty( $demo_lists ) ){
+                return $demos; // Bail early
             }
-            while( empty( get_transient( 'keon_toolset_theme_state_list' ) ) ){
-                $request_state_list_body = wp_remote_retrieve_body( wp_remote_get( 'https://gitlab.com/api/v4/projects/53725287/repository/files/gutener%2Fstate%2Ejson?ref=main' ) );
-                if( is_wp_error( $request_state_list_body ) ) {
+            $theme_state_list = get_transient( 'keon_toolset_theme_state_list' );
+            if( empty( $theme_state_list ) ){
+                $state_lists      = Keon_Toolset_Demos_CDN::fetch_json( 'gutener/state.json' );
+                $theme_state_list = isset( $state_lists[$theme_slug] ) ? $state_lists[$theme_slug] : array();
+                if( empty( $theme_state_list ) || !is_array( $theme_state_list ) ){
                     return $demos; // Bail early
                 }
-                $state_list_std     = json_decode( $request_state_list_body,true );
-                $state_list_array   = (array) $state_list_std;
-                $state_list_content = $state_list_array['content'];
-                $state_lists_json   = base64_decode( $state_list_content );
-                $state_lists        = json_decode( $state_lists_json, true );
-                $theme_state_list   = $state_lists[$theme_slug];
                 set_transient( 'keon_toolset_theme_state_list', $theme_state_list, DAY_IN_SECONDS );
             }
-            
-            $demo_lists = get_transient( 'keon_toolset_demo_lists' );
-            $theme_state_list = get_transient( 'keon_toolset_theme_state_list' );
+
             $i = 0;
             
             foreach($theme_state_list as $list){
@@ -292,66 +291,39 @@ class Keon_Toolset_Hooks {
                     array_splice( $demo_lists, $pos_demo, 1 );
                 }
             }
+            unset( $val );
             set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
             return array_merge( $demo_lists, $demos );
         }elseif( keon_toolset_theme_check( 'bosa' ) ){
             if( $theme_slug == 'bosa' ){
-                while( empty( get_transient( 'keon_toolset_demo_lists' ) ) ){
-                    $bosa_demo_list = 'https://gitlab.com/api/v4/projects/53725287/repository/files/bosa%2Fv2%2Fbosa-demo-list%2Ejson?ref=main';
-                    
-                    $bosa_demo_list_body = wp_remote_retrieve_body( wp_remote_get( $bosa_demo_list ) );
-                    if( is_wp_error( $bosa_demo_list_body ) ) {
-                        return $demos; // Bail early
-                    }
-                    $demo_list_std     = json_decode( $bosa_demo_list_body, true );
-                    $demo_list_array   = (array) $demo_list_std;
-                    $demo_list_content = $demo_list_array['content'];
-                    $demo_lists_json   = base64_decode( $demo_list_content );
-                    $bosa_demos_decoded = json_decode( $demo_lists_json, true );
-                    $demo_lists = is_array( $bosa_demos_decoded ) ? $bosa_demos_decoded : array();
-
-                    set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
-                }
-                return array_merge( $demo_lists, $demos );
-            }
-            while( empty( get_transient( 'keon_toolset_demo_lists' ) ) ){
-                $full_args_list = 'https://gitlab.com/api/v4/projects/53725287/repository/files/bosa%2Fv2%2Fbosa-full-args-demo-list%2Ejson?ref=main';
-                
-                $full_args_list_body = wp_remote_retrieve_body( wp_remote_get( $full_args_list ) );
-                if( is_wp_error( $full_args_list_body ) ) {
+                $demo_lists = Keon_Toolset_Demos_CDN::fetch_json( 'bosa/v2/bosa-demo-list.json' );
+                if( empty( $demo_lists ) ){
                     return $demos; // Bail early
                 }
-                $demo_list_std     = json_decode( $full_args_list_body, true );
-                $demo_list_array   = (array) $demo_list_std;
-                $demo_list_content = $demo_list_array['content'];
-                $demo_lists_json   = base64_decode( $demo_list_content );
-                $full_args_decoded     = json_decode( $demo_lists_json, true );
-                $demo_lists = is_array( $full_args_decoded ) ? $full_args_decoded : array();          
                 set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
+                return array_merge( $demo_lists, $demos );
+            }
+            $demo_lists = Keon_Toolset_Demos_CDN::fetch_json( 'bosa/v2/bosa-full-args-demo-list.json' );
+            if( empty( $demo_lists ) ){
+                return $demos; // Bail early
             }
 
             if( $theme_slug == 'bosa-pro' ){
+                set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
                 return array_merge( $demo_lists, $demos );
             }
 
             // common demo list
-            while( empty( get_transient( 'keon_toolset_bosa_common_demo_lists' ) ) ){
-                $common_list = 'https://gitlab.com/api/v4/projects/53725287/repository/files/bosa%2Fv2%2Fbosa-common-demo-list%2Ejson?ref=main';
-                $common_list_body = wp_remote_retrieve_body( wp_remote_get( $common_list ) );
-                if( is_wp_error( $common_list_body ) ) {
+            $common_demo_list = get_transient( 'keon_toolset_bosa_common_demo_lists' );
+            if( empty( $common_demo_list ) ){
+                $common_demo_list = Keon_Toolset_Demos_CDN::fetch_json( 'bosa/v2/bosa-common-demo-list.json' );
+                if( empty( $common_demo_list ) ){
                     return $demos; // Bail early
                 }
-                $demo_list_std     = json_decode( $common_list_body, true );
-                $demo_list_array   = (array) $demo_list_std;
-                $demo_list_content = $demo_list_array['content'];
-                $demo_lists_json   = base64_decode( $demo_list_content );
-                $common_list_decoded     = json_decode( $demo_lists_json, true );
-                $common_demo_list = is_array( $common_list_decoded ) ? $common_list_decoded : array();
-                
                 set_transient( 'keon_toolset_bosa_common_demo_lists', $common_demo_list, DAY_IN_SECONDS );
             }
 
-            if( $theme_slug && !empty( $demo_lists ) && !empty( $common_demo_list ) ){
+            if( $theme_slug ){
                 $theme_list[$theme_slug] = isset( $demo_lists[$theme_slug] ) ? $demo_lists[$theme_slug] : array();
                 $theme_list[$theme_slug.'-pro'] = isset( $common_demo_list[$theme_slug.'-pro'] ) ? $common_demo_list[$theme_slug.'-pro'] : array();
                 $demo_lists =  array_merge( $theme_list, $common_demo_list, $theme_list );
@@ -359,26 +331,16 @@ class Keon_Toolset_Hooks {
             set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
             return array_merge( $demo_lists, $demos );
         }elseif( keon_toolset_theme_check( 'shoppable' ) ){
-            while( empty( get_transient( 'keon_toolset_demo_lists' ) ) ){
-                $shoppable_demo_list = 'https://gitlab.com/api/v4/projects/53725287/repository/files/hello-shoppable%2Fv2%2Fshoppable-demo-list%2Ejson?ref=main';
-                $shoppable_demo_list_body = wp_remote_retrieve_body( wp_remote_get( $shoppable_demo_list ) );
-                if( is_wp_error( $shoppable_demo_list_body ) ) {
-                    return $demos; // Bail early
-                }
-                $demo_list_std     = json_decode( $shoppable_demo_list_body, true );
-                $demo_list_array   = (array) $demo_list_std;
-                $demo_list_content = $demo_list_array['content'];
-                $demo_lists_json   = base64_decode( $demo_list_content );
-                $shoppable_demos_decoded     = json_decode( $demo_lists_json, true );
-                $shoppable_demos = is_array( $shoppable_demos_decoded ) ? $shoppable_demos_decoded : array();
-
-                if( $theme_slug && !empty( $shoppable_demos ) ){
-                    $theme_list[$theme_slug] = isset( $shoppable_demos[$theme_slug] ) ? $shoppable_demos[$theme_slug] : array();
-                    $theme_list[$theme_slug.'-pro'] = isset( $shoppable_demos[$theme_slug.'-pro'] ) ? $shoppable_demos[$theme_slug.'-pro'] : array();
-                    $demo_lists = array_merge( $theme_list, $shoppable_demos );
-                }
-                set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
+            $shoppable_demos = Keon_Toolset_Demos_CDN::fetch_json( 'hello-shoppable/v2/shoppable-demo-list.json' );
+            if( $theme_slug && !empty( $shoppable_demos ) ){
+                $theme_list[$theme_slug] = isset( $shoppable_demos[$theme_slug] ) ? $shoppable_demos[$theme_slug] : array();
+                $theme_list[$theme_slug.'-pro'] = isset( $shoppable_demos[$theme_slug.'-pro'] ) ? $shoppable_demos[$theme_slug.'-pro'] : array();
+                $demo_lists = array_merge( $theme_list, $shoppable_demos );
             }
+            if( empty( $demo_lists ) ){
+                return $demos; // Bail early
+            }
+            set_transient( 'keon_toolset_demo_lists', $demo_lists, DAY_IN_SECONDS );
             return array_merge( $demo_lists, $demos );
         }
         return $demos;

@@ -77,35 +77,26 @@ if ( ! class_exists( 'Keon_Toolset_Template_Library_Base' ) ) {
          */
         public function add_keon_template( $templates_list ){
             $theme_slug = keon_toolset_get_theme_slug();
-            // Get the blocks and templates list 
-            while( empty( get_transient( 'keon_toolset_template_lists' ) ) ){
-                $request_template_list_body = wp_remote_retrieve_body( wp_remote_get('https://gitlab.com/api/v4/projects/19904886/repository/files/gutener%2Ftemplatelist%2Ejson?ref=master' ) );
-                if( is_wp_error( $request_template_list_body ) ) {
-                    return false; // Bail early
+            // Get the blocks and templates list. The old GitLab project (19904886) no
+            // longer exists; the same files live in the demos repo (Pages first, GitLab fallback).
+            // A list is cached only when it was fetched and is not empty.
+            $keon_template_lists = get_transient( 'keon_toolset_template_lists' );
+            if( empty( $keon_template_lists ) ){
+                $keon_template_lists = Keon_Toolset_Demos_CDN::fetch_json( 'gutener/templatelist.json' );
+                if( empty( $keon_template_lists ) ){
+                    return $templates_list; // Bail early
                 }
-                $template_list_std      = json_decode( $request_template_list_body,true );
-                $template_list_array    = (array) $template_list_std;
-                $template_list_content  = $template_list_array['content'];
-                $template_lists_json    = base64_decode( $template_list_content );
-                $keon_template_lists    = json_decode( $template_lists_json, true );
                 set_transient( 'keon_toolset_template_lists', $keon_template_lists, DAY_IN_SECONDS );
             }
-            while( empty( get_transient( 'keon_toolset_template_state_list' ) ) ){
-                $request_temp_state_list_body = wp_remote_retrieve_body(wp_remote_get( 'https://gitlab.com/api/v4/projects/19904886/repository/files/gutener%2Ftemplate_state%2Ejson?ref=master' ));
-                if( is_wp_error( $request_temp_state_list_body ) ) {
-                    return false; // Bail early
+            $theme_temp_state_list = get_transient( 'keon_toolset_template_state_list' );
+            if( empty( $theme_temp_state_list ) ){
+                $temp_state_lists      = Keon_Toolset_Demos_CDN::fetch_json( 'gutener/template_state.json' );
+                $theme_temp_state_list = isset( $temp_state_lists[$theme_slug] ) ? $temp_state_lists[$theme_slug] : array();
+                if( empty( $theme_temp_state_list ) || !is_array( $theme_temp_state_list ) ){
+                    return $templates_list; // Bail early
                 }
-                $temp_state_list_std      = json_decode( $request_temp_state_list_body,true );
-                $temp_state_list_array    = (array) $temp_state_list_std;
-                $temp_state_list_content  = $temp_state_list_array['content'];
-                $temp_state_lists_json    = base64_decode( $temp_state_list_content );
-                $temp_state_lists         = json_decode( $temp_state_lists_json, true );
-                $theme_temp_state_list    = $temp_state_lists[$theme_slug];
                 set_transient( 'keon_toolset_template_state_list', $theme_temp_state_list, DAY_IN_SECONDS );
             }
-
-            $keon_template_lists    = get_transient( 'keon_toolset_template_lists' );
-            $theme_temp_state_list  = get_transient( 'keon_toolset_template_state_list' );
             
             foreach( $theme_temp_state_list as &$temp_list ){
                     if( !is_array( $temp_list ) ){
@@ -115,7 +106,7 @@ if ( ! class_exists( 'Keon_Toolset_Template_Library_Base' ) ) {
                         }
                     }
                 }
-            return array_merge_recursive( $keon_template_lists, $templates_list );
+            return array_merge_recursive( Keon_Toolset_Demos_CDN::rewrite_list( $keon_template_lists ), $templates_list );
         }
 
     }

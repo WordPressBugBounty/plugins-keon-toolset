@@ -5,7 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 Plugin Name: Bosa Starter Sites
 Plugin URI:  https://bosathemes.com/bosa-demos/
 Description: Import 200+ ready-made starter sites for Bosa themes in one click.
-Version:     2.6.1
+Version:     2.6.2
 Author:      Bosa Themes
 Author URI:  https://bosathemes.com/
 Requires at least: 6.9
@@ -18,9 +18,16 @@ Text Domain: keon-toolset
 define( 'KEON_TOOLSET_URL', plugin_dir_url( __FILE__ ).'demo/' );
 define( 'KEON_TEMPLATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'KEON_TOOLSET_PATH', plugin_dir_path( __FILE__ ) );
-define( 'KEON_TOOLSET_VERSION', '2.6.1');
+define( 'KEON_TOOLSET_VERSION', '2.6.2');
 // Pro demos released after this date follow the Bosa Pro access rule (see includes/class-pro-demo-access.php).
 define( 'BOSA_STARTER_SITES_LEGACY_CUTOFF', '2026-10-01' );
+// Static copy of the btdevs/bt-toolset-demos repo on Cloudflare Pages (same paths as the repo).
+// Starter site lists and demo files are read from here first, GitLab is the fallback.
+// Define it in wp-config.php to use another host; the `keon_toolset_demos_cdn` filter can only
+// pick that host or the default one, or return '' for GitLab only.
+if ( ! defined( 'KEON_TOOLSET_DEMOS_CDN' ) ) {
+    define( 'KEON_TOOLSET_DEMOS_CDN', 'https://bt-toolset-demos.pages.dev' );
+}
 // define( 'KEON_TOOLSET_KIRKI_VERSION', '5.1.1' );
 // define( 'KEON_TOOLSET_KIRKI_PACKAGE_URL', 'https://downloads.wordpress.org/plugin/kirki.5.1.1.zip' );
 // define( 'KEON_TOOLSET_KIRKI_PLUGIN_FILE', 'kirki/kirki.php' );
@@ -50,6 +57,7 @@ function keon_toolset_get_theme_screenshot(){
  *
  * @since    1.0.0
  */   
+require KEON_TOOLSET_PATH . 'includes/class-demos-cdn.php';
 require KEON_TOOLSET_PATH . 'demo/functions.php';
 require KEON_TOOLSET_PATH . 'includes/class-template-library-base.php';
 require KEON_TOOLSET_PATH . 'includes/theme-check-functions.php';

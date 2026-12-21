@@ -89,13 +89,23 @@ class Keon_Toolset_Pro_Demo_Access {
             . '<span class="dashicons dashicons-lock"></span>' . esc_html__( 'Renew to Import', 'keon-toolset' ) . '</a>';
     }
 
-    private static function flatten_urls( $value, &$out ) {
+    private static function flatten_urls( $value, &$out, &$paths = null ) {
         if ( is_array( $value ) ) {
             foreach ( $value as $v ) {
-                self::flatten_urls( $v, $out );
+                self::flatten_urls( $v, $out, $paths );
             }
         } elseif ( is_string( $value ) && '' !== $value ) {
-            $out[] = untrailingslashit( esc_url_raw( $value ) );
+            // The same demo file on Pages or on GitLab must match either way.
+            foreach ( Keon_Toolset_Demos_CDN::url_variants( $value ) as $url ) {
+                $out[] = untrailingslashit( esc_url_raw( $url ) );
+            }
+            // And by its path in the demos repo, however the URL is written.
+            if ( is_array( $paths ) ) {
+                $path = Keon_Toolset_Demos_CDN::repo_path( $value );
+                if ( '' !== $path ) {
+                    $paths[] = $path;
+                }
+            }
         }
     }
 
@@ -106,13 +116,24 @@ class Keon_Toolset_Pro_Demo_Access {
         if ( ! self::applies() ) {
             return;
         }
-        $posted = array();
+        // Same capability and nonce the importer requires for these steps, checked here too
+        // so this gate does not depend on the importer's own handler.
+        if ( ! current_user_can( 'upload_files' ) || ! check_ajax_referer( 'advanced-import', false, false ) ) {
+            wp_send_json_error(
+                array(
+                    'message' => esc_html__( 'Sorry, you are not allowed to import starter sites on this site.', 'keon-toolset' ),
+                )
+            );
+        }
+        $posted       = array();
+        $posted_paths = array();
         foreach ( array( 'template_url', 'demo_file' ) as $key ) {
-            if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the importer verifies the nonce; this only refuses.
-                self::flatten_urls( wp_unslash( $_POST[ $key ] ), $posted ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
+                self::flatten_urls( wp_unslash( $_POST[ $key ] ), $posted, $posted_paths ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared, never stored or printed.
             }
         }
-        $posted = array_filter( array_unique( $posted ) );
+        $posted       = array_filter( array_unique( $posted ) );
+        $posted_paths = array_unique( $posted_paths );
         if ( ! $posted ) {
             return;
         }
@@ -124,9 +145,13 @@ class Keon_Toolset_Pro_Demo_Access {
             if ( ! is_array( $demo ) || empty( $demo['is_pro'] ) || empty( $demo['template_url'] ) ) {
                 continue;
             }
-            $urls = array();
-            self::flatten_urls( $demo['template_url'], $urls );
-            if ( array_intersect( $posted, $urls ) && ! bosa_starter_sites_can_import_demo( $demo ) ) {
+            if ( bosa_starter_sites_can_import_demo( $demo ) ) {
+                continue;
+            }
+            $urls  = array();
+            $paths = array();
+            self::flatten_urls( $demo['template_url'], $urls, $paths );
+            if ( array_intersect( $posted, $urls ) || array_intersect( $posted_paths, $paths ) ) {
                 wp_send_json_error(
                     array(
                         'message' => 'bosa-pro' === get_template()

@@ -4,7 +4,7 @@ Tags: starter sites, demo import, one click demo import, starter templates, elem
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,13 @@ Yes. It was renamed to Bosa Starter Sites. Nothing changes for existing users.
 Yes, the plugin is completely free. Pro starter sites are marked in the list and are included with Bosa Pro.
 
 == Changelog ==
+
+= 2.6.2 =
+* Starter site lists and demo files now load from a static copy on Cloudflare Pages first, with GitLab as a fallback. Fixes starter sites failing to load on shared hosting because of GitLab rate limits.
+* A failed or empty starter site list is no longer cached, and loading it no longer retries in a loop.
+* Fixed the Gutener template library, which pointed at a GitLab project that no longer exists.
+* Security hardening: locked Pro starter sites are matched however their file URL is written, the import check verifies the nonce and capability itself, the demo source host is allowlisted, and the base theme install checks the theme install and switch capabilities.
+* The Elementor image repair now runs only during a starter site import, never on later Elementor saves.
 
 = 2.6.1 =
 * Clarified the images license: the CC0 license applies to banner images included in the plugin.

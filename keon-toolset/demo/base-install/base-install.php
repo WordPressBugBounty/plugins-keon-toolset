@@ -183,8 +183,14 @@ class Kt_Base_Install_Hooks {
             wp_send_json_error( $error );
         }
 
-        $base_theme = kt_get_base_theme();
-        if ( kt_base_theme_installed() ) {
+        $base_theme      = kt_get_base_theme();
+        $theme_installed = kt_base_theme_installed();
+        if ( ! current_user_can( 'switch_themes' ) || ( ! $theme_installed && ! current_user_can( 'install_themes' ) ) ) {
+            $error = __( 'Sorry, you are not allowed to install themes on this site.', 'keon-toolset' );
+            wp_send_json_error( $error );
+        }
+
+        if ( $theme_installed ) {
             switch_theme( $base_theme['slug'] );
             $current_theme = keon_toolset_get_theme_slug();
             wp_send_json_success($current_theme);
