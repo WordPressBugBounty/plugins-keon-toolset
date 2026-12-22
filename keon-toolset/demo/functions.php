@@ -417,169 +417,35 @@ class Keon_Toolset_Hooks {
      */
     public function replace_attachment_ids( $replace_attachment_ids ){
         $theme_slug = keon_toolset_get_theme_slug();
-        switch( $theme_slug ):
-            case 'bosa-pro':
-            case 'bosa':
-            case 'bosa-business':
-            case 'bosa-corporate-dark':
-            case 'bosa-consulting':
-            case 'bosa-blog-dark':
-            case 'bosa-charity':
-            case 'bosa-music':
-            case 'bosa-travelers-blog':
-            case 'bosa-insurance':
-            case 'bosa-blog':
-            case 'bosa-marketing':
-            case 'bosa-lawyer':
-            case 'bosa-wedding':
-            case 'bosa-corporate-business':
-            case 'bosa-fitness':
-            case 'bosa-finance':
-            case 'bosa-news-blog':
-            case 'bosa-store':
-            case 'bosa-ecommerce':
-            case 'bosa-shop':
-            case 'bosa-shopper':
-            case 'bosa-online-shop':
-            case 'bosa-storefront':
-            case 'bosa-ecommerce-shop':
-            case 'bosa-shop-store':
-            case 'bosa-construction-shop':
-            case 'bosa-travel-shop':
-            case 'bosa-beauty-shop':
-            case 'bosa-shop-dark':
-            case 'bosa-charity-fundraiser':
-            case 'bosa-shopfront':
-            case 'bosa-medical-health':
-            case 'bosa-ev-charging-station':
-            case 'bosa-marketplace':
-            case 'bosa-travel-tour':
-            case 'bosa-education-hub':
-            case 'bosa-digital-agency':
-            case 'bosa-decor-shop':
-            case 'bosa-biz':
-            case 'bosa-construction-industrial':
-            case 'bosa-agency-dark':
-            case 'bosa-online-education':
-            case 'hello-shoppable':
-            case 'bosa-business-services':
-            case 'bosa-event-conference':
-            case 'bosa-rental-car':
-            case 'bosa-real-estate':
-            case 'bosa-restaurant-cafe':
-            case 'bosa-digital-marketing':
-            case 'shoppable-fashion':
-            case 'bosa-finance-business':
-            case 'shoppable-wardrobe':
-            case 'bosa-kindergarten':
-            case 'bosa-portfolio-resume':
-            case 'shoppable-marketplace':
-            case 'bosa-corpo':
-            case 'bosa-accounting':
-            case 'shoppable-grocery-store':
-            case 'bosa-dental-care':
-            case 'shoppable-furnish':
-            case 'bosa-mobile-app':
-            case 'bosa-educare':
-            case 'bosa-plumber':
-            case 'shoppable-jewelry':
-            case 'bosa-ai-robotics':
-            case 'shoppable-camera':
-            case 'bosa-hotel':
-            case 'bosa-media-marketing':
-            case 'bosa-business-firm':
-            case 'bosa-photograph':
-            case 'bosa-interior-design':
-            case 'bosa-cleaning-service':
-            case 'bosa-veterinary':
-            case 'bosa-yoga':
-            case 'bosa-logistics':
-            case 'bosa-crypto':
-            case 'bosa-clinic':
-            case 'bosa-it-services':
-            case 'bosa-university':
-            case 'bosa-creative-agency':
-            case 'shoppable-beauty':
-            case 'bosa-garden-care':
-            case 'bosa-construction-company':
-            case 'bosa-travel-agency':
-            case 'bosa-business-agency':
-            case 'bosa-online-marketing':
-            case 'bosa-law-firm':
-            case 'shoppable-style':
-            case 'bosa-veterinary-care':
-            case 'bosa-ai-robotics-sector':
-            case 'bosa-charity-firm':
-            case 'bosa-restaurant-inn':
-            case 'shoppable-electronics':
-            case 'bosa-business-solutions':
-            case 'bosa-portfolio-bio':
-            case 'bosa-event-organizer':
-            case 'bosa-ev-rental-car':
-            case 'bosa-finance-consult':
-            case 'bosa-beauty-care':
-            case 'bosa-app-hub':
-            case 'bosa-real-estate-group':
-            case 'bosa-gym-fitness':
-            case 'bosa-influencer-marketing':
-            case 'bosa-handyman-services':
-            case 'bosa-education-zone':
-            case 'bosa-insurance-agency':
-            case 'bosa-resort':
-            case 'bosa-business-coach':
-            case 'bosa-medical-care':
-            case 'bosa-preschool':
-            case 'bosa-tech-company':
-            case 'bosa-driving-school':
-            case 'shoppable-couture':
-            case 'bosa-advertising-agency':
-            case 'bosa-cyber-security':
-            case 'bosa-startup-business':
-            case 'bosa-job-portal':
-            case 'bosa-finance-company':
-            case 'bosa-courier-service':
-            case 'bosa-bakery':
-            case 'bosa-health-coach':
-            case 'bosa-freelancer':
-            case 'bosa-political-party':
-            case 'bosa-tattoo-studio':
-            case 'bosa-saas':
-            case 'bosa-spa-wellness':
-            case 'bosa-pharmacy':
-            case 'bosa-ai-marketing':
-            case 'bosa-call-center':
-            case 'bosa-web-agency':
-            case 'bosa-coffee-shop':
-                /*attachments IDS*/
-                $attachment_ids = array(
-                    'banner_image',
-                    'error404_image',
-                    'footer_image',
-                    'bottom_footer_image',
-                    'box_frame_background_image',
-                    'fixed_header_separate_logo',
-                    'header_separate_logo',
-                    'header_advertisement_banner',
-                    'preloader_custom_image',
-                    'notification_bar_image',
-                    'slider_item',
-                    'blog_advertisement_banner',
-                    'featured_pages_one',
-                    'featured_pages_two',
-                    'featured_pages_three',
-                    'featured_pages_four',
-                    'blog_services_page_one',
-                    'blog_services_page_two',
-                    'blog_services_page_three',
-                    'teams_page_one',
-                    'teams_page_two',
-                    'teams_page_three'
-                );
-                break;
-            default:
-                $attachment_ids = array();
-                break;
-        endswitch;
+        if ( 0 === strpos( $theme_slug, 'bosa' ) || 'hello-shoppable' === $theme_slug || 0 === strpos( $theme_slug, 'shoppable-' ) ) {
+            /*attachments IDS*/
+            $attachment_ids = array(
+                'banner_image',
+                'error404_image',
+                'footer_image',
+                'bottom_footer_image',
+                'box_frame_background_image',
+                'fixed_header_separate_logo',
+                'header_separate_logo',
+                'header_advertisement_banner',
+                'preloader_custom_image',
+                'notification_bar_image',
+                'slider_item',
+                'blog_advertisement_banner',
+                'featured_pages_one',
+                'featured_pages_two',
+                'featured_pages_three',
+                'featured_pages_four',
+                'blog_services_page_one',
+                'blog_services_page_two',
+                'blog_services_page_three',
+                'teams_page_one',
+                'teams_page_two',
+                'teams_page_three'
+            );
+        } else {
+            $attachment_ids = array();
+        }
         return array_merge( $replace_attachment_ids, $attachment_ids );
     }
 

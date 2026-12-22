@@ -5,7 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 Plugin Name: Bosa Starter Sites
 Plugin URI:  https://bosathemes.com/bosa-demos/
 Description: Import 200+ ready-made starter sites for Bosa themes in one click.
-Version:     2.6.2
+Version:     2.6.3
 Author:      Bosa Themes
 Author URI:  https://bosathemes.com/
 Requires at least: 6.9
@@ -18,7 +18,7 @@ Text Domain: keon-toolset
 define( 'KEON_TOOLSET_URL', plugin_dir_url( __FILE__ ).'demo/' );
 define( 'KEON_TEMPLATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'KEON_TOOLSET_PATH', plugin_dir_path( __FILE__ ) );
-define( 'KEON_TOOLSET_VERSION', '2.6.2');
+define( 'KEON_TOOLSET_VERSION', '2.6.3');
 // Pro demos released after this date follow the Bosa Pro access rule (see includes/class-pro-demo-access.php).
 define( 'BOSA_STARTER_SITES_LEGACY_CUTOFF', '2026-10-01' );
 // Static copy of the btdevs/bt-toolset-demos repo on Cloudflare Pages (same paths as the repo).
@@ -520,7 +520,55 @@ add_filter( 'admin_enqueue_scripts', array( $keon_toolset_admin, 'enqueue_script
 add_action( 'advanced_import_replace_term_ids', array( $keon_toolset_admin, 'replace_term_ids' ), 20 );
 add_action( 'advanced_import_replace_post_ids', array( $keon_toolset_admin, 'replace_attachment_ids' ), 30 );
 
-if( ( keon_toolset_theme_check( 'shoppable' ) && !keon_toolset_theme_check( 'hello-shoppable' ) ) || ( keon_toolset_theme_check( 'bosa-media-marketing' ) || keon_toolset_theme_check( 'bosa-business-firm' ) || keon_toolset_theme_check( 'bosa-photograph' ) || keon_toolset_theme_check( 'bosa-interior-design' ) || keon_toolset_theme_check( 'bosa-cleaning-service' ) || keon_toolset_theme_check( 'bosa-veterinary' ) || keon_toolset_theme_check( 'bosa-yoga' ) || keon_toolset_theme_check( 'bosa-logistics' ) || keon_toolset_theme_check( 'bosa-crypto' ) || keon_toolset_theme_check( 'bosa-clinic' ) || keon_toolset_theme_check( 'bosa-it-services' ) || keon_toolset_theme_check( 'bosa-university' ) || keon_toolset_theme_check( 'bosa-creative-agency' ) || keon_toolset_theme_check( 'bosa-garden-care' ) || keon_toolset_theme_check( 'bosa-construction-company' ) || keon_toolset_theme_check( 'bosa-travel-agency' ) || keon_toolset_theme_check( 'bosa-business-agency' ) || keon_toolset_theme_check( 'bosa-online-marketing' ) || keon_toolset_theme_check( 'bosa-law-firm' ) || keon_toolset_theme_check( 'bosa-veterinary-care' ) || keon_toolset_theme_check( 'bosa-ai-robotics-sector' ) || keon_toolset_theme_check( 'bosa-charity-firm' ) || keon_toolset_theme_check( 'bosa-restaurant-inn' ) || keon_toolset_theme_check( 'bosa-business-solutions' ) || keon_toolset_theme_check( 'bosa-portfolio-bio' ) || keon_toolset_theme_check( 'bosa-event-organizer' ) || keon_toolset_theme_check( 'bosa-ev-rental-car' ) || keon_toolset_theme_check( 'bosa-finance-consult' ) || keon_toolset_theme_check( 'bosa-beauty-care' ) || keon_toolset_theme_check( 'bosa-app-hub' ) || keon_toolset_theme_check( 'bosa-real-estate-group' ) || keon_toolset_theme_check( 'bosa-gym-fitness' ) || keon_toolset_theme_check( 'bosa-influencer-marketing' ) || keon_toolset_theme_check( 'bosa-handyman-services' ) || keon_toolset_theme_check( 'bosa-education-zone' ) || keon_toolset_theme_check( 'bosa-insurance-agency' ) || keon_toolset_theme_check( 'bosa-resort' ) || keon_toolset_theme_check( 'bosa-business-coach' ) || keon_toolset_theme_check( 'bosa-medical-care' ) || keon_toolset_theme_check( 'bosa-preschool' ) || keon_toolset_theme_check( 'bosa-tech-company' ) || keon_toolset_theme_check( 'bosa-driving-school' ) || keon_toolset_theme_check( 'bosa-advertising-agency' ) || keon_toolset_theme_check( 'bosa-cyber-security' ) || keon_toolset_theme_check( 'bosa-startup-business' ) || keon_toolset_theme_check( 'bosa-job-portal' ) || keon_toolset_theme_check( 'bosa-finance-company' ) || keon_toolset_theme_check( 'bosa-courier-service' ) || keon_toolset_theme_check( 'bosa-bakery' ) || keon_toolset_theme_check( 'bosa-health-coach' ) || keon_toolset_theme_check( 'bosa-freelancer' ) || keon_toolset_theme_check( 'bosa-political-party' ) || keon_toolset_theme_check( 'bosa-tattoo-studio' ) || keon_toolset_theme_check( 'bosa-saas' ) || keon_toolset_theme_check( 'bosa-spa-wellness' ) || keon_toolset_theme_check( 'bosa-pharmacy' ) || keon_toolset_theme_check( 'bosa-ai-marketing' ) || keon_toolset_theme_check( 'bosa-call-center' ) || keon_toolset_theme_check( 'bosa-web-agency' ) || keon_toolset_theme_check( 'bosa-coffee-shop' ) ) ){
+/**
+ * Whether a theme slug (text domain) is a Bosa sibling theme that uses the base-theme install.
+ * Bosa themes released before bosa-media-marketing never used it, so they are listed here;
+ * every newer bosa-* theme is covered automatically.
+ *
+ * @since 2.6.3
+ */
+function keon_toolset_is_base_install_bosa_slug( $slug ) {
+    $legacy = array(
+        'bosa', 'bosa-pro', 'bosa-business', 'bosa-corporate-dark', 'bosa-consulting', 'bosa-blog-dark',
+        'bosa-charity', 'bosa-music', 'bosa-travelers-blog', 'bosa-insurance', 'bosa-blog', 'bosa-marketing',
+        'bosa-lawyer', 'bosa-wedding', 'bosa-corporate-business', 'bosa-fitness', 'bosa-finance', 'bosa-news-blog',
+        'bosa-store', 'bosa-ecommerce', 'bosa-shop', 'bosa-shopper', 'bosa-online-shop', 'bosa-storefront',
+        'bosa-ecommerce-shop', 'bosa-shop-store', 'bosa-construction-shop', 'bosa-travel-shop', 'bosa-beauty-shop',
+        'bosa-shop-dark', 'bosa-charity-fundraiser', 'bosa-shopfront', 'bosa-medical-health',
+        'bosa-ev-charging-station', 'bosa-marketplace', 'bosa-travel-tour', 'bosa-education-hub',
+        'bosa-digital-agency', 'bosa-decor-shop', 'bosa-biz', 'bosa-construction-industrial', 'bosa-agency-dark',
+        'bosa-online-education', 'bosa-business-services', 'bosa-event-conference', 'bosa-rental-car',
+        'bosa-real-estate', 'bosa-restaurant-cafe', 'bosa-digital-marketing', 'bosa-finance-business',
+        'bosa-kindergarten', 'bosa-portfolio-resume', 'bosa-corpo', 'bosa-accounting', 'bosa-dental-care',
+        'bosa-mobile-app', 'bosa-educare', 'bosa-plumber', 'bosa-ai-robotics', 'bosa-hotel',
+    );
+    $slug = (string) $slug;
+    return 0 === strpos( $slug, 'bosa-' ) && ! in_array( $slug, $legacy, true );
+}
+
+/**
+ * Whether the active theme needs the base-theme install (Bosa sibling themes and Shoppable child themes).
+ *
+ * @since 2.6.3
+ */
+function keon_toolset_needs_base_install() {
+    $slug = keon_toolset_get_theme_slug();
+
+    // Shoppable child themes: same rule as earlier versions.
+    if ( keon_toolset_theme_check( 'shoppable' ) && ! keon_toolset_theme_check( 'hello-shoppable' ) ) {
+        return true;
+    }
+
+    if ( ! keon_toolset_is_base_install_bosa_slug( $slug ) ) {
+        return false;
+    }
+
+    // A site's own child theme (e.g. bosa-child, bosa-pro-child) counts only when its parent is a sibling theme too.
+    $parent = wp_get_theme()->parent();
+    return ! $parent || keon_toolset_is_base_install_bosa_slug( $parent->get( 'TextDomain' ) );
+}
+
+if ( keon_toolset_needs_base_install() ) {
     require KEON_TOOLSET_PATH . 'demo/base-install/base-install.php';
     add_action('advanced_import_after_complete_screen', array( $keon_toolset_admin, 'kt_advance_import' ));
     add_action('advanced_import_after_content_screen', array( $keon_toolset_admin, 'kt_advance_import_transient' )); 
