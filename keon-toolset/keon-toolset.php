@@ -5,7 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 Plugin Name: Bosa Starter Sites
 Plugin URI:  https://bosathemes.com/bosa-demos/
 Description: Import 200+ ready-made starter sites for Bosa themes in one click.
-Version:     2.6.3
+Version:     2.6.4
 Author:      Bosa Themes
 Author URI:  https://bosathemes.com/
 Requires at least: 6.9
@@ -18,7 +18,7 @@ Text Domain: keon-toolset
 define( 'KEON_TOOLSET_URL', plugin_dir_url( __FILE__ ).'demo/' );
 define( 'KEON_TEMPLATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'KEON_TOOLSET_PATH', plugin_dir_path( __FILE__ ) );
-define( 'KEON_TOOLSET_VERSION', '2.6.3');
+define( 'KEON_TOOLSET_VERSION', '2.6.4');
 // Pro demos released after this date follow the Bosa Pro access rule (see includes/class-pro-demo-access.php).
 define( 'BOSA_STARTER_SITES_LEGACY_CUTOFF', '2026-10-01' );
 // Static copy of the btdevs/bt-toolset-demos repo on Cloudflare Pages (same paths as the repo).
@@ -72,6 +72,8 @@ require_once KEON_TOOLSET_PATH . 'includes/class-elementor-image-import-fixer.ph
 if ( class_exists( 'Keon_Toolset_Elementor_Image_Import_Fixer' ) ) {
     Keon_Toolset_Elementor_Image_Import_Fixer::init();
 }
+require_once KEON_TOOLSET_PATH . 'includes/class-import-slash-fix.php';
+Keon_Toolset_Import_Slash_Fix::init();
 
 /**
  * Prints Kirki version compatibility notice markup.

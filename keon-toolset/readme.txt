@@ -4,7 +4,7 @@ Tags: starter sites, demo import, one click demo import, starter templates, elem
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.3
+Stable tag: 2.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,9 @@ Yes. It was renamed to Bosa Starter Sites. Nothing changes for existing users.
 Yes, the plugin is completely free. Pro starter sites are marked in the list and are included with Bosa Pro.
 
 == Changelog ==
+
+= 2.6.4 =
+* Fixed backslashes being removed from imported page content, which broke some block settings and Font Library fonts in starter sites.
 
 = 2.6.3 =
 * Simplified Bosa and Shoppable theme detection for base-theme installation and attachment ID replacement so new child themes work automatically without per-theme registration.
